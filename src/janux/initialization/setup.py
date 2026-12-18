@@ -3,11 +3,6 @@ janux.initialization.setup
 ==========================
 
 Setup routines for initializing the Janux configuration structure.
-
-Functions
----------
-create_config_structure
-    Create the default directory layout for Janux configuration.
 """
 
 from __future__ import annotations

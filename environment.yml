@@ -25,6 +25,7 @@ dependencies:
   - myst-parser            # Markdown support for Sphinx
   - sphinxcontrib-napoleon # for numpydoc-style docstrings
   - sphinx-rtd-theme       # ReadTheDocs theme
+  - sphinx-markdown-builder # Markdown output builder for Sphinx
   - sphinx-needs           # for requirements and specifications in Sphinx
   - esbonio                # language server for Sphinx
   # CLI

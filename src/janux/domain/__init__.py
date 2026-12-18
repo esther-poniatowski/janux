@@ -5,13 +5,6 @@ janux.domain
 Domain model for Janux.
 
 Provides typed containers representing SSH connection concepts.
-
-Classes
--------
-ConnectionSpec
-    Specification for an SSH connection.
-HostConfig
-    Configuration for a remote host.
 """
 
 from __future__ import annotations
@@ -22,24 +15,16 @@ from pathlib import Path
 
 @dataclass(frozen=True)
 class ConnectionSpec:
-    """Specification for an SSH connection.
-
-    Attributes
-    ----------
-    host : str
-        Hostname or IP address of the remote server.
-    user : str
-        Username for authentication.
-    port : int
-        SSH port number.
-    identity_file : Path | None
-        Path to the private key file, if any.
-    """
+    """Specification for an SSH connection."""
 
     host: str
+    """Hostname or IP address of the remote server."""
     user: str
+    """Username for authentication."""
     port: int = 22
+    """SSH port number."""
     identity_file: Path | None = None
+    """Path to the private key file, if any."""
 
     def __post_init__(self) -> None:
         host = self.host.strip()
@@ -62,18 +47,12 @@ class ConnectionSpec:
 
 @dataclass(frozen=True)
 class HostConfig:
-    """Configuration for a remote host.
-
-    Attributes
-    ----------
-    alias : str
-        Short label used to reference this host.
-    connection : ConnectionSpec
-        Connection details for the host.
-    """
+    """Configuration for a remote host."""
 
     alias: str
+    """Short label used to reference this host."""
     connection: ConnectionSpec
+    """Connection details for the host."""
 
     def __post_init__(self) -> None:
         alias = self.alias.strip()
