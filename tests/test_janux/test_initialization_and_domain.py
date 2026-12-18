@@ -50,7 +50,9 @@ def test_host_config_rejects_empty_alias() -> None:
 
 
 def test_layout_places_the_tree_where_the_request_asks(tmp_path: Path) -> None:
-    layout = JanuxConfigLayout(config_root="settings", janux_root="remote", subdirectories=("hosts",))
+    layout = JanuxConfigLayout(
+        config_root="settings", janux_root="remote", subdirectories=("hosts",)
+    )
     request = create_config_structure(JanuxInitRequest(destination=tmp_path, layout=layout))
 
     assert request.config_root == tmp_path / "settings" / "remote"
@@ -67,9 +69,21 @@ def test_init_command_takes_the_layout_from_its_options(tmp_path: Path) -> None:
 
     from janux.cli.init import app
 
-    result = CliRunner().invoke(app, ["--root", str(tmp_path), "--config-root", "config",
-                                      "--janux-root", "janux", "--subdirectory", "hosts",
-                                      "--subdirectory", "profiles"])
+    result = CliRunner().invoke(
+        app,
+        [
+            "--root",
+            str(tmp_path),
+            "--config-root",
+            "config",
+            "--janux-root",
+            "janux",
+            "--subdirectory",
+            "hosts",
+            "--subdirectory",
+            "profiles",
+        ],
+    )
     assert result.exit_code == 0, result.output
     created = sorted(path.name for path in (tmp_path / "config" / "janux").iterdir())
     assert created == ["hosts", "profiles"]
