@@ -14,7 +14,8 @@ class JanuxError(Exception):
     """Base exception for all Janux errors."""
 
 
-class ConnectionError(JanuxError):
+# The public name shadows the built-in exception inside this module only.
+class ConnectionError(JanuxError):  # pylint: disable=redefined-builtin
     """Raised when an SSH connection cannot be established."""
 
 

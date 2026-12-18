@@ -40,9 +40,33 @@ class JanuxConfigLayout:
         object.__setattr__(self, "subdirectories", normalized)
 
     def root_path(self, destination: Path) -> Path:
+        """Locate the root of the Janux tree under a destination.
+
+        Parameters
+        ----------
+        destination : Path
+            Folder under which the tree is created.
+
+        Returns
+        -------
+        Path
+            `janux_root` inside `config_root`, inside `destination`.
+        """
         return destination / self.config_root / self.janux_root
 
     def child_paths(self, destination: Path) -> tuple[Path, ...]:
+        """Locate each declared subdirectory of the Janux tree under a destination.
+
+        Parameters
+        ----------
+        destination : Path
+            Folder under which the tree is created.
+
+        Returns
+        -------
+        tuple[Path, ...]
+            One path per entry of `subdirectories`, in the declared order.
+        """
         root = self.root_path(destination)
         return tuple(root / subdir for subdir in self.subdirectories)
 
@@ -65,10 +89,12 @@ class JanuxInitRequest:
 
     @property
     def config_root(self) -> Path:
+        """Root of the Janux tree that the request creates, under its destination."""
         return self.layout.root_path(self.destination)
 
 
 def _coerce_request(destination: Path | JanuxInitRequest) -> JanuxInitRequest:
+    """Return a validated request, with the default layout when `destination` is a path."""
     if isinstance(destination, JanuxInitRequest):
         return destination
     return JanuxInitRequest(destination=destination)
