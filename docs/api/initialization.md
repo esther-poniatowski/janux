@@ -41,9 +41,27 @@ settings of one machine, since hosts, credentials and connection profiles depend
 
 #### root_path(destination)
 
+Locate the root of the Janux tree under a destination.
+
+* **Parameters:**
+  **destination** (*Path*) – Folder under which the tree is created.
+* **Returns:**
+  janux_root inside config_root, inside destination.
+* **Return type:**
+  Path
+
 <a id="janux.initialization.setup.JanuxConfigLayout.child_paths"></a>
 
 #### child_paths(destination)
+
+Locate each declared subdirectory of the Janux tree under a destination.
+
+* **Parameters:**
+  **destination** (*Path*) – Folder under which the tree is created.
+* **Returns:**
+  One path per entry of subdirectories, in the declared order.
+* **Return type:**
+  [tuple](https://docs.python.org/3/builtins/stdtypes.html#tuple)[Path, …]
 
 <a id="janux.initialization.setup.JanuxInitRequest"></a>
 
@@ -64,6 +82,8 @@ Validated input model for the init workflow.
 <a id="janux.initialization.setup.JanuxInitRequest.config_root"></a>
 
 #### *property* config_root *: [Path](https://docs.python.org/3/library/pathlib.html#pathlib.Path)*
+
+Root of the Janux tree that the request creates, under its destination.
 
 <a id="janux.initialization.setup.create_config_structure"></a>
 
