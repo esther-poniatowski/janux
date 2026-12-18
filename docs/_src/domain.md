@@ -1,6 +1,6 @@
 # Domain
 
-## janux.domain
+## Connections and Hosts
 
 ```{eval-rst}
 .. automodule:: janux.domain

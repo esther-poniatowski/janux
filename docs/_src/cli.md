@@ -1,6 +1,6 @@
 # Command Line
 
-## janux.cli
+## Application
 
 ```{eval-rst}
 .. automodule:: janux.cli

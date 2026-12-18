@@ -4,9 +4,11 @@
 
 <a id="module-janux.domain"></a>
 
-<a id="janux-domain"></a>
+<a id="connections-and-hosts"></a>
 
-## janux.domain
+## Connections and Hosts
+
+<a id="janux-domain"></a>
 
 ### janux.domain
 

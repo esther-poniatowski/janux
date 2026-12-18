@@ -4,9 +4,11 @@
 
 <a id="module-janux.cli"></a>
 
-<a id="janux-cli"></a>
+<a id="application"></a>
 
-## janux.cli
+## Application
+
+<a id="janux-cli"></a>
 
 ### janux.cli
 
